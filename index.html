@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TenderAI Platform</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">TenderAI</div>
+
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="Тендер іздеу..." />
+      <button onclick="searchTenders()">Іздеу</button>
+    </div>
+
+    <div class="top-actions">
+      <div class="notification">🔔 Deadline alerts</div>
+      <button onclick="openLogin()">Login</button>
+      <button onclick="openAddTender()">+ Add Tender</button>
+      <button onclick="toggleDarkMode()">🌙</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <h3>Направление</h3>
+      <button onclick="filterTenders('all')">Барлығы</button>
+      <button onclick="filterTenders('IT')">IT</button>
+      <button onclick="filterTenders('Construction')">Құрылыс</button>
+      <button onclick="filterTenders('Education')">Білім</button>
+      <button onclick="filterTenders('Medical')">Медицина</button>
+
+      <div class="mini-stats">
+        <h3>AI Dashboard</h3>
+        <p>Тендерлер: <b id="totalCount">0</b></p>
+        <p>AI analyzed: <b id="analyzedCount">0</b></p>
+        <p>High risk: <b id="highRiskCount">0</b></p>
+      </div>
+    </aside>
+
+    <section class="content">
+      <div class="page-title">
+        <h1>Тендерлер тізімі</h1>
+        <p>AI бағыт, тәуекел, дедлайн, match score және ұсыныс береді</p>
+      </div>
+
+      <div class="analytics">
+        <h2>AI Analytics</h2>
+        <canvas id="riskChart"></canvas>
+      </div>
+
+      <div class="upload-panel">
+        <h2>PDF Upload UI</h2>
+        <p>Backend қосылғанда осы жерден нақты тендер PDF жүктеледі.</p>
+        <input type="file" />
+        <button onclick="fakePdfAnalyze()">Analyze PDF with AI</button>
+        <p id="pdfStatus"></p>
+      </div>
+
+      <div id="tenderList" class="tender-list"></div>
+
+      <div id="aiLoading" class="ai-loading hidden">
+        <div class="spinner"></div>
+        <p>AI тендерді талдап жатыр...</p>
+      </div>
+
+      <div id="tenderDetails" class="details hidden"></div>
+    </section>
+  </main>
+
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-box">
+      <h2>Login / Register</h2>
+      <input placeholder="Company name" />
+      <input placeholder="BIN" />
+      <input placeholder="Email" />
+      <input placeholder="Password" type="password" />
+      <button onclick="loginCompany()">Continue</button>
+      <button class="secondary" onclick="closeLogin()">Close</button>
+    </div>
+  </div>
+
+  <div id="addTenderModal" class="modal hidden">
+    <div class="modal-box">
+      <h2>+ Add Tender</h2>
+      <input id="newTitle" placeholder="Tender title" />
+      <input id="newCustomer" placeholder="Customer" />
+      <input id="newBudget" placeholder="Budget" />
+      <select id="newDirection">
+        <option>IT</option>
+        <option>Construction</option>
+        <option>Education</option>
+        <option>Medical</option>
+      </select>
+      <button onclick="addTender()">Add with AI</button>
+      <button class="secondary" onclick="closeAddTender()">Close</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
